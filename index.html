@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Kuis 3 Stage: Sistem Periodik Unsur | SMAN 8 Sidenreng Rappang</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #0284c7;
+      --bg-grad-1: #e0f2fe;
+      --bg-grad-2: #f1f5f9;
+      --bg-grad-3: #ccfbf1;
+      --card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --radius: 18px;
+      --shadow: 0 12px 30px -6px rgba(15, 23, 42, 0.1), 0 6px 12px -6px rgba(15, 23, 42, 0.05);
+    }
+
+    /* Tema Dinamis per Stage */
+    body[data-stage="1"] {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #14b8a6;
+      --bg-grad-1: #ccfbf1;
+      --bg-grad-2: #f1f5f9;
+      --bg-grad-3: #dcfce7;
+    }
+
+    body[data-stage="2"] {
+      --primary: #0369a1;
+      --primary-dark: #075985;
+      --primary-light: #e0f2fe;
+      --accent: #f59e0b;
+      --bg-grad-1: #e0f2fe;
+      --bg-grad-2: #f1f5f9;
+      --bg-grad-3: #fef3c7;
+    }
+
+    body[data-stage="3"] {
+      --primary: #7e22ce;
+      --primary-dark: #6b21a8;
+      --primary-light: #f3e8ff;
+      --accent: #be123c;
+      --bg-grad-1: #f3e8ff;
+      --bg-grad-2: #f1f5f9;
+      --bg-grad-3: #ffe4e6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 50%, var(--bg-grad-3) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      line-height: 1.5;
+      transition: background 0.5s ease;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 800px;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .screen {
+      display: none;
+      padding: 28px 24px;
+      animation: fadeIn 0.35s ease-out;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= LANDING SCREEN ================= */
+    .hero-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .badge-school {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .info-value {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Peta 3 Stage */
+    .stage-map {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .stage-card {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .stage-card.s1 { border-top: 4px solid #0f766e; }
+    .stage-card.s2 { border-top: 4px solid #0369a1; }
+    .stage-card.s3 { border-top: 4px solid #7e22ce; }
+
+    .stage-card-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .stage-card.s1 .stage-card-num { color: #0f766e; }
+    .stage-card.s2 .stage-card-num { color: #0369a1; }
+    .stage-card.s3 .stage-card-num { color: #7e22ce; }
+
+    .stage-card-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .stage-card-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .input-text {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+
+    .input-text:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .settings-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .toggle-row {
+      flex: 1 1 220px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toggle-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .toggle-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .toggle-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      transition: 0.25s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.25s;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+
+    input:checked + .slider {
+      background-color: var(--primary);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 24px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.15s, background-color 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    /* ================= QUIZ SCREEN ================= */
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: var(--primary);
+      color: white;
+    }
+
+    .student-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .stats-pill-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--text-main);
+    }
+
+    .pill-score {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .pill-timer {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .pill-timer.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      animation: pulse 0.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .progress-wrapper {
+      margin-bottom: 20px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    .question-box {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      line-height: 1.45;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      font-weight: 800;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: white;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #7f1d1d;
+      font-weight: 700;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: white;
+    }
+
+    .feedback-box {
+      display: none;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      border-left: 5px solid transparent;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: var(--success-bg);
+      border-left-color: var(--success);
+      color: #14532d;
+    }
+
+    .feedback-box.wrong {
+      background: var(--danger-bg);
+      border-left-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .next-btn-wrap {
+      display: none;
+    }
+
+    .next-btn-wrap.show {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    /* ================= STAGE CLEAR SCREEN ================= */
+    .stage-clear-box {
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .stars-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .star-svg {
+      width: 48px;
+      height: 48px;
+      fill: #e2e8f0;
+      transition: transform 0.3s ease, fill 0.3s ease;
+    }
+
+    .star-svg.earned {
+      fill: #f59e0b;
+      transform: scale(1.1);
+    }
+
+    .clear-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .clear-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 480px;
+      margin: 0 auto 22px;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .stat-val.green { color: var(--success); }
+    .stat-val.red { color: var(--danger); }
+    .stat-val.blue { color: var(--primary); }
+
+    .stat-lbl {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .action-row .btn {
+      flex: 1 1 200px;
+    }
+
+    /* ================= FINAL RESULT SCREEN ================= */
+    .result-hero {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .score-circle {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 16px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
+    }
+
+    .score-number {
+      font-size: 2.5rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .score-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    .result-greeting {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .result-predicate {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .result-message {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .stage-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .breakdown-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .breakdown-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .breakdown-card.s1 .breakdown-title { color: #0f766e; }
+    .breakdown-card.s2 .breakdown-title { color: #0369a1; }
+    .breakdown-card.s3 .breakdown-title { color: #7e22ce; }
+
+    .breakdown-score {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .breakdown-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .review-section {
+      display: none;
+      margin-top: 22px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    .review-section.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .review-stage-heading {
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin: 16px 0 10px;
+      background: #f1f5f9;
+    }
+
+    .review-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+
+    .review-item.is-correct { border-left-color: var(--success); }
+    .review-item.is-wrong { border-left-color: var(--danger); }
+
+    .review-q { font-weight: 700; margin-bottom: 6px; }
+    .review-ans { margin-bottom: 4px; }
+    .review-exp {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    sub, sup {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+
+    @media (max-width: 580px) {
+      .screen { padding: 20px 16px; }
+      .hero-title { font-size: 1.45rem; }
+      .stage-map, .stage-breakdown { grid-template-columns: 1fr; }
+      .question-box { font-size: 1.03rem; }
+      .option-btn { padding: 12px; font-size: 0.95rem; }
+      .summary-stats { gap: 8px; }
+      .stat-card { padding: 10px 6px; }
+    }
+  </style>
+</head>
+<body data-stage="1">
+
+  <main class="app-container">
+
+    <!-- ==================== 1. LANDING SCREEN ==================== -->
+    <section id="landing-screen" class="screen active">
+      <div class="hero-header">
+        <div class="badge-school">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
+          SMAN 8 SIDENRENG RAPPANG
+        </div>
+        <h1 class="hero-title">Game Kuis 3 Stage: Sistem Periodik Unsur</h1>
+        <p class="hero-subtitle">
+          Taklukkan 3 tingkat tantangan untuk menguasai perkembangan SPU, konfigurasi elektron, serta sifat keperiodikan unsur!
+        </p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Mata Pelajaran</span>
+          <span class="info-value">Kimia (Fase E)</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Kelas</span>
+          <span class="info-value">X SMA</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Guru Pengampu</span>
+          <span class="info-value">Faisal</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Total Tantangan</span>
+          <span class="info-value">3 Stage (15 Soal)</span>
+        </div>
+      </div>
+
+      <div class="stage-map">
+        <div class="stage-card s1">
+          <div class="stage-card-num">Stage 1</div>
+          <div class="stage-card-title">Mudah (LOTS)</div>
+          <div class="stage-card-desc">5 Soal &bull; Konsep dasar &amp; perkembangan SPU</div>
+        </div>
+        <div class="stage-card s2">
+          <div class="stage-card-num">Stage 2</div>
+          <div class="stage-card-title">Sedang (MOTS)</div>
+          <div class="stage-card-desc">5 Soal &bull; Golongan, periode &amp; sifat periodik</div>
+        </div>
+        <div class="stage-card s3">
+          <div class="stage-card-num">Stage 3</div>
+          <div class="stage-card-title">Sulit (HOTS)</div>
+          <div class="stage-card-desc">5 Soal &bull; Analisis ion, data EI &amp; perbandingan</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="student-name" class="form-label">Nama Lengkap Siswa</label>
+        <input type="text" id="student-name" class="input-text" placeholder="Ketik namamu di sini..." autocomplete="off">
+        <div id="name-error" class="error-msg">Silakan masukkan nama lengkap terlebih dahulu.</div>
+      </div>
+
+      <div class="settings-box">
+        <div class="toggle-row">
+          <div class="toggle-text">
+            <span class="toggle-title">Timer (60 detik/soal)</span>
+            <span class="toggle-desc">Uji kecepatan berpikirmu</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-timer" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-text">
+            <span class="toggle-title">Efek Suara</span>
+            <span class="toggle-desc">Audio interaktif game</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-sound" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn btn-primary">
+        <span>Mulai Stage 1 (Mudah)</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </section>
+
+    <!-- ==================== 2. QUIZ SCREEN ==================== -->
+    <section id="quiz-screen" class="screen">
+      <div class="quiz-header">
+        <div class="header-left">
+          <span id="stage-badge" class="stage-badge">Stage 1: Mudah</span>
+          <div class="student-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span id="display-name">Siswa</span>
+          </div>
+        </div>
+        <div class="stats-pill-group">
+          <div class="pill pill-score">
+            Skor Stage: <span id="live-score">0</span>
+          </div>
+          <div id="timer-pill" class="pill pill-timer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="timer-text">60s</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-wrapper">
+        <div class="progress-meta">
+          <span id="progress-text">Soal 1 dari 5</span>
+          <span id="stage-subtitle-text">Konsep Dasar &amp; Perkembangan SPU</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="question-text" class="question-box"></div>
+      <div id="options-container" class="options-list"></div>
+
+      <div id="feedback-box" class="feedback-box">
+        <div id="feedback-title" class="feedback-title"></div>
+        <div id="feedback-explanation"></div>
+      </div>
+
+      <div id="next-btn-wrap" class="next-btn-wrap">
+        <button id="btn-next" class="btn btn-primary">
+          <span id="btn-next-label">Soal Berikutnya</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. STAGE CLEAR SCREEN ==================== -->
+    <section id="stage-clear-screen" class="screen">
+      <div class="stage-clear-box">
+        <div id="stars-container" class="stars-container">
+          <svg class="star-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+
+        <h2 id="clear-title" class="clear-title">Stage 1 Selesai!</h2>
+        <p id="clear-subtitle" class="clear-subtitle">Mantap! Kamu siap naik ke tantangan berikutnya.</p>
+
+        <div class="summary-stats">
+          <div class="stat-card">
+            <div id="clear-score" class="stat-val blue">100</div>
+            <div class="stat-lbl">Skor Stage</div>
+          </div>
+          <div class="stat-card">
+            <div id="clear-correct" class="stat-val green">5</div>
+            <div class="stat-lbl">Benar</div>
+          </div>
+          <div class="stat-card">
+            <div id="clear-wrong" class="stat-val red">0</div>
+            <div class="stat-lbl">Salah</div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-retry-stage" class="btn btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Ulangi Stage Ini</span>
+          </button>
+          <button id="btn-next-stage" class="btn btn-primary">
+            <span id="btn-next-stage-label">Lanjut ke Stage 2 (Sedang)</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FINAL RESULT SCREEN ==================== -->
+    <section id="result-screen" class="screen">
+      <div class="result-hero">
+        <div class="score-circle">
+          <span id="final-score" class="score-number">0</span>
+          <span class="score-label">Skor Akhir</span>
+        </div>
+        <h2 id="result-greeting" class="result-greeting">Selamat!</h2>
+        <div id="result-predicate" class="result-predicate"></div>
+        <p id="result-message" class="result-message"></p>
+      </div>
+
+      <div class="stage-breakdown">
+        <div class="breakdown-card s1">
+          <div class="breakdown-title">Stage 1 (Mudah)</div>
+          <div id="bd-s1-score" class="breakdown-score">0</div>
+          <div id="bd-s1-sub" class="breakdown-sub">0/5 Benar</div>
+        </div>
+        <div class="breakdown-card s2">
+          <div class="breakdown-title">Stage 2 (Sedang)</div>
+          <div id="bd-s2-score" class="breakdown-score">0</div>
+          <div id="bd-s2-sub" class="breakdown-sub">0/5 Benar</div>
+        </div>
+        <div class="breakdown-card s3">
+          <div class="breakdown-title">Stage 3 (Sulit)</div>
+          <div id="bd-s3-score" class="breakdown-score">0</div>
+          <div id="bd-s3-sub" class="breakdown-sub">0/5 Benar</div>
+        </div>
+      </div>
+
+      <div class="summary-stats">
+        <div class="stat-card">
+          <div id="stat-correct" class="stat-val green">0</div>
+          <div class="stat-lbl">Total Benar</div>
+        </div>
+        <div class="stat-card">
+          <div id="stat-wrong" class="stat-val red">0</div>
+          <div class="stat-lbl">Total Salah</div>
+        </div>
+        <div class="stat-card">
+          <div id="stat-total" class="stat-val blue">15</div>
+          <div class="stat-lbl">Total Soal</div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="btn-toggle-review" class="btn btn-secondary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Tinjau Jawaban</span>
+        </button>
+        <button id="btn-restart" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span>Main Lagi dari Stage 1</span>
+        </button>
+      </div>
+
+      <div id="review-section" class="review-section">
+        <div id="review-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       BANK SOAL TERPISAH PER STAGE (MUDAH DIEDIT / DITAMBAH)
+       ========================================================================= */
+    const STAGE_META = {
+      1: { key: "stage1", label: "Stage 1: Mudah", level: "LOTS", desc: "Konsep Dasar & Perkembangan SPU" },
+      2: { key: "stage2", label: "Stage 2: Sedang", level: "MOTS", desc: "Golongan, Periode & Sifat Periodik" },
+      3: { key: "stage3", label: "Stage 3: Sulit", level: "HOTS", desc: "Analisis Ion, Data EI & Perbandingan" }
+    };
+
+    const QUESTION_BANK = {
+      stage1: [
+        {
+          id: "1-1",
+          question: "Ilmuwan yang mengelompokkan unsur ke dalam kelompok tiga unsur (Triade), di mana massa atom unsur tengah mendekati rata-rata unsur pertama dan ketiga, adalah...",
+          options: ["Antoine Lavoisier", "Johann Wolfgang Dobereiner", "John Newlands", "Dmitri Mendeleev", "Henry Moseley"],
+          answerIndex: 1,
+          explanation: "Johann Wolfgang Dobereiner (1829) mencetuskan Hukum Triade berdasarkan kemiripan sifat dan rata-rata massa atom tiga unsur."
+        },
+        {
+          id: "1-2",
+          question: "John Newlands menyusun unsur berdasarkan kenaikan massa atom dan menemukan sifat unsur berulang setiap unsur kedelapan. Hukum ini dikenal sebagai...",
+          options: ["Hukum Triade", "Hukum Oktaf", "Hukum Periodik Modern", "Hukum Konservasi Massa", "Hukum Perbandingan Tetap"],
+          answerIndex: 1,
+          explanation: "Hukum Oktaf Newlands (1864) menyatakan kemiripan sifat unsur berulang pada setiap unsur ke-8, menyerupai tangga nada musik."
+        },
+        {
+          id: "1-3",
+          question: "Dasar penyusunan unsur-unsur dalam Sistem Periodik Unsur (SPU) Modern yang dicetuskan oleh Henry Moseley adalah...",
+          options: ["Kenaikan massa atom relatif", "Kenaikan nomor massa", "Kenaikan nomor atom", "Jumlah neutron dalam inti", "Wujud zat pada suhu ruang"],
+          answerIndex: 2,
+          explanation: "Henry Moseley (1913) membuktikan bahwa sifat unsur merupakan fungsi periodik dari nomor atom (jumlah proton)."
+        },
+        {
+          id: "1-4",
+          question: "Unsur-unsur yang terletak pada Golongan VIIA (F, Cl, Br, I, At) memiliki nama golongan khusus, yaitu...",
+          options: ["Logam Alkali", "Logam Alkali Tanah", "Kalkogen", "Halogen", "Gas Mulia"],
+          answerIndex: 3,
+          explanation: "Golongan VIIA disebut golongan Halogen yang berarti 'pembentuk garam'."
+        },
+        {
+          id: "1-5",
+          question: "Unsur-unsur golongan VIIIA (Gas Mulia) sangat stabil dan sukar bereaksi karena...",
+          options: [
+            "Memiliki jari-jari atom paling besar",
+            "Memiliki energi ionisasi paling kecil",
+            "Konfigurasi elektron kulit terluarnya sudah penuh (duplet/oktet)",
+            "Berwujud padat pada suhu kamar",
+            "Memiliki nilai keelektronegatifan tertinggi"
+          ],
+          answerIndex: 2,
+          explanation: "Gas mulia memiliki 2 elektron valensi (He) atau 8 elektron valensi (Ne, Ar, Kr, Xe, Rn) sehingga sangat stabil."
+        }
+      ],
+
+      stage2: [
+        {
+          id: "2-1",
+          question: "Unsur Natrium (<sub>11</sub>Na) memiliki konfigurasi elektron 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>1</sup>. Letak unsur Natrium dalam SPU adalah...",
+          options: ["Golongan IA, Periode 2", "Golongan IA, Periode 3", "Golongan IIA, Periode 3", "Golongan IIIA, Periode 1", "Golongan IB, Periode 3"],
+          answerIndex: 1,
+          explanation: "Elektron valensi 3s<sup>1</sup> menunjukkan kulit terbesar n = 3 (Periode 3) dan 1 elektron pada subkulit s (Golongan IA)."
+        },
+        {
+          id: "2-2",
+          question: "Suatu unsur X memiliki konfigurasi elektron 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>5</sup>. Dalam SPU, unsur X terletak pada...",
+          options: ["Golongan VA, Periode 3", "Golongan VIA, Periode 3", "Golongan VIIA, Periode 3", "Golongan VIIA, Periode 5", "Golongan VIIB, Periode 3"],
+          answerIndex: 2,
+          explanation: "Subkulit terluar 3s<sup>2</sup> 3p<sup>5</sup> memiliki 2 + 5 = 7 elektron valensi di blok p (Golongan VIIA) dan n = 3 (Periode 3)."
+        },
+        {
+          id: "2-3",
+          question: "Unsur Besi (<sub>26</sub>Fe) memiliki konfigurasi elektron [Ar] 4s<sup>2</sup> 3d<sup>6</sup>. Letak unsur Besi dalam SPU adalah...",
+          options: ["Golongan VIB, Periode 3", "Golongan VIB, Periode 4", "Golongan VIIB, Periode 4", "Golongan VIIIB, Periode 4", "Golongan VIIIA, Periode 4"],
+          answerIndex: 3,
+          explanation: "Berakhir di blok d (4s<sup>2</sup> 3d<sup>6</sup>) dengan jumlah elektron s + d = 8 (Golongan VIIIB) dan kulit terbesar 4 (Periode 4)."
+        },
+        {
+          id: "2-4",
+          question: "Kecenderungan ukuran jari-jari atom unsur-unsur dalam satu periode dari kiri ke kanan adalah...",
+          options: [
+            "Semakin besar karena jumlah kulit bertambah",
+            "Semakin besar karena jumlah elektron bertambah",
+            "Semakin kecil karena muatan inti efektif bertambah sehingga tarikan inti makin kuat",
+            "Semakin kecil karena jumlah kulit berkurang",
+            "Tetap sama karena jumlah kulitnya sama"
+          ],
+          answerIndex: 2,
+          explanation: "Dalam satu periode, jumlah kulit tetap tetapi jumlah proton bertambah dari kiri ke kanan, sehingga tarikan inti makin kuat dan jari-jari atom mengecil."
+        },
+        {
+          id: "2-5",
+          question: "Dalam satu golongan dari atas ke bawah, energi ionisasi cenderung makin kecil. Penyebab utamanya adalah...",
+          options: [
+            "Jari-jari atom makin besar sehingga elektron terluar makin mudah dilepaskan",
+            "Jari-jari atom makin kecil sehingga elektron makin dekat ke inti",
+            "Muatan inti semakin berkurang",
+            "Sifat nonlogam semakin kuat",
+            "Elektron valensi semakin bertambah"
+          ],
+          answerIndex: 0,
+          explanation: "Bertambahnya jumlah kulit dari atas ke bawah memperbesar jari-jari atom, melemahkan tarikan inti terhadap elektron terluar sehingga energi untuk melepasnya makin kecil."
+        }
+      ],
+
+      stage3: [
+        {
+          id: "3-1",
+          question: "Diketahui empat unsur: <sub>11</sub>Na, <sub>12</sub>Mg, <sub>19</sub>K, dan <sub>20</sub>Ca. Urutan jari-jari atom dari yang paling kecil ke paling besar adalah...",
+          options: [
+            "Mg &lt; Na &lt; Ca &lt; K",
+            "Na &lt; Mg &lt; K &lt; Ca",
+            "K &lt; Ca &lt; Na &lt; Mg",
+            "Ca &lt; K &lt; Mg &lt; Na",
+            "Mg &lt; Ca &lt; Na &lt; K"
+          ],
+          answerIndex: 0,
+          explanation: "Na &amp; Mg berada di Periode 3 (3 kulit, Mg &lt; Na). K &amp; Ca berada di Periode 4 (4 kulit, Ca &lt; K). Maka urutannya: Mg &lt; Na &lt; Ca &lt; K."
+        },
+        {
+          id: "3-2",
+          question: "Ion X<sup>2+</sup> memiliki konfigurasi elektron 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup>. Letak atom netral X dalam Sistem Periodik Unsur adalah...",
+          options: ["Golongan VIIIA, Periode 2", "Golongan IA, Periode 3", "Golongan IIA, Periode 3", "Golongan IIA, Periode 2", "Golongan IVA, Periode 3"],
+          answerIndex: 2,
+          explanation: "Ion X<sup>2+</sup> (melepas 2 elektron) memiliki 10 elektron. Atom netral X memiliki 10 + 2 = 12 elektron (3s<sup>2</sup>), yaitu Golongan IIA, Periode 3."
+        },
+        {
+          id: "3-3",
+          question: "Ion Y<sup>&minus;</sup> memiliki konfigurasi elektron 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup>. Pernyataan yang tepat mengenai atom netral Y adalah...",
+          options: [
+            "Terletak pada Golongan VIIIA, Periode 3",
+            "Terletak pada Golongan VIIA, Periode 3",
+            "Terletak pada Golongan VIA, Periode 3",
+            "Termasuk unsur logam alkali",
+            "Memiliki nomor atom 18"
+          ],
+          answerIndex: 1,
+          explanation: "Ion Y<sup>&minus;</sup> (menangkap 1 elektron) memiliki 18 elektron. Atom netral Y memiliki 18 &minus; 1 = 17 elektron (3s<sup>2</sup> 3p<sup>5</sup>), yaitu Golongan VIIA, Periode 3."
+        },
+        {
+          id: "3-4",
+          question: "Data energi ionisasi berturut-turut (kJ/mol) unsur utama M: EI<sub>1</sub> = 738, EI<sub>2</sub> = 1.451, EI<sub>3</sub> = 7.733, dan EI<sub>4</sub> = 10.540. Unsur M terletak pada golongan...",
+          options: ["IA", "IIA", "IIIA", "IVA", "VA"],
+          answerIndex: 1,
+          explanation: "Lonjakan sangat besar terjadi dari EI<sub>2</sub> ke EI<sub>3</sub>. Artinya unsur M memiliki 2 elektron valensi yang mudah dilepas (Golongan IIA)."
+        },
+        {
+          id: "3-5",
+          question: "Perhatikan lima unsur dengan nomor atom: P (3), Q (11), R (12), S (17), dan T (19). Kelompok unsur yang memiliki kemiripan sifat kimia (satu golongan) adalah...",
+          options: ["P, Q, dan R", "Q, R, dan S", "P, Q, dan T", "R, S, dan T", "P, R, dan T"],
+          answerIndex: 2,
+          explanation: "Konfigurasi kulit: P(3) = 2, 1; Q(11) = 2, 8, 1; T(19) = 2, 8, 8, 1. Ketiganya memiliki 1 elektron valensi sehingga terletak di Golongan IA."
+        }
+      ]
+    };
+
+    /* =========================================================================
+       WEB AUDIO API (EFEK SUARA 100% OFFLINE)
+       ========================================================================= */
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (!state.soundEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+
+      if (type === "correct") {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.09);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+        osc.start(now);
+        osc.stop(now + 0.32);
+      } else if (type === "wrong") {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.frequency.setValueAtTime(250, now);
+        osc.frequency.linearRampToValueAtTime(170, now + 0.24);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      } else if (type === "stageClear") {
+        const notes = [440, 554.37, 659.25];
+        notes.forEach((freq, i) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = "sine";
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.frequency.setValueAtTime(freq, now + i * 0.1);
+          g.gain.setValueAtTime(0.16, now + i * 0.1);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.28);
+          o.start(now + i * 0.1);
+          o.stop(now + i * 0.1 + 0.28);
+        });
+      } else if (type === "finish") {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = "sine";
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.frequency.setValueAtTime(freq, now + i * 0.12);
+          g.gain.setValueAtTime(0.16, now + i * 0.12);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.35);
+          o.start(now + i * 0.12);
+          o.stop(now + i * 0.12 + 0.35);
+        });
+      }
+    }
+
+    /* =========================================================================
+       STATE & DOM ELEMENTS
+       ========================================================================= */
+    const TIME_PER_QUESTION = 60;
+    const LETTERS = ["A", "B", "C", "D", "E"];
+
+    const state = {
+      studentName: "",
+      timerEnabled: true,
+      soundEnabled: true,
+      currentStage: 1,
+      stageQuestions: [],
+      currentIndex: 0,
+      stageCorrect: 0,
+      stageAnswers: [],
+      allStageResults: { 1: null, 2: null, 3: null },
+      timeLeft: TIME_PER_QUESTION,
+      timerInterval: null,
+      answered: false
+    };
+
+    const els = {
+      landingScreen: document.getElementById("landing-screen"),
+      quizScreen: document.getElementById("quiz-screen"),
+      stageClearScreen: document.getElementById("stage-clear-screen"),
+      resultScreen: document.getElementById("result-screen"),
+      studentNameInput: document.getElementById("student-name"),
+      nameError: document.getElementById("name-error"),
+      toggleTimer: document.getElementById("toggle-timer"),
+      toggleSound: document.getElementById("toggle-sound"),
+      btnStart: document.getElementById("btn-start"),
+      stageBadge: document.getElementById("stage-badge"),
+      displayName: document.getElementById("display-name"),
+      liveScore: document.getElementById("live-score"),
+      timerPill: document.getElementById("timer-pill"),
+      timerText: document.getElementById("timer-text"),
+      progressText: document.getElementById("progress-text"),
+      stageSubtitleText: document.getElementById("stage-subtitle-text"),
+      progressFill: document.getElementById("progress-fill"),
+      questionText: document.getElementById("question-text"),
+      optionsContainer: document.getElementById("options-container"),
+      feedbackBox: document.getElementById("feedback-box"),
+      feedbackTitle: document.getElementById("feedback-title"),
+      feedbackExplanation: document.getElementById("feedback-explanation"),
+      nextBtnWrap: document.getElementById("next-btn-wrap"),
+      btnNext: document.getElementById("btn-next"),
+      btnNextLabel: document.getElementById("btn-next-label"),
+      starsContainer: document.getElementById("stars-container"),
+      clearTitle: document.getElementById("clear-title"),
+      clearSubtitle: document.getElementById("clear-subtitle"),
+      clearScore: document.getElementById("clear-score"),
+      clearCorrect: document.getElementById("clear-correct"),
+      clearWrong: document.getElementById("clear-wrong"),
+      btnRetryStage: document.getElementById("btn-retry-stage"),
+      btnNextStage: document.getElementById("btn-next-stage"),
+      btnNextStageLabel: document.getElementById("btn-next-stage-label"),
+      finalScore: document.getElementById("final-score"),
+      resultGreeting: document.getElementById("result-greeting"),
+      resultPredicate: document.getElementById("result-predicate"),
+      resultMessage: document.getElementById("result-message"),
+      bdS1Score: document.getElementById("bd-s1-score"),
+      bdS1Sub: document.getElementById("bd-s1-sub"),
+      bdS2Score: document.getElementById("bd-s2-score"),
+      bdS2Sub: document.getElementById("bd-s2-sub"),
+      bdS3Score: document.getElementById("bd-s3-score"),
+      bdS3Sub: document.getElementById("bd-s3-sub"),
+      statCorrect: document.getElementById("stat-correct"),
+      statWrong: document.getElementById("stat-wrong"),
+      statTotal: document.getElementById("stat-total"),
+      btnToggleReview: document.getElementById("btn-toggle-review"),
+      btnRestart: document.getElementById("btn-restart"),
+      reviewSection: document.getElementById("review-section"),
+      reviewList: document.getElementById("review-list")
+    };
+
+    /* =========================================================================
+       UTILITIES
+       ========================================================================= */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showScreen(screenEl) {
+      [els.landingScreen, els.quizScreen, els.stageClearScreen, els.resultScreen].forEach(s => s.classList.remove("active"));
+      screenEl.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setThemeStage(stageNum) {
+      document.body.setAttribute("data-stage", String(stageNum));
+    }
+
+    /* =========================================================================
+       GAME FLOW
+       ========================================================================= */
+    function startGame() {
+      const nameVal = els.studentNameInput.value.trim();
+      if (!nameVal) {
+        els.nameError.style.display = "block";
+        els.studentNameInput.focus();
+        return;
+      }
+      els.nameError.style.display = "none";
+
+      state.studentName = nameVal;
+      state.timerEnabled = els.toggleTimer.checked;
+      state.soundEnabled = els.toggleSound.checked;
+      state.allStageResults = { 1: null, 2: null, 3: null };
+
+      initAudio();
+      els.displayName.textContent = state.studentName;
+      els.timerPill.style.display = state.timerEnabled ? "inline-flex" : "none";
+      els.reviewSection.classList.remove("show");
+
+      startStage(1);
+    }
+
+    function startStage(stageNum) {
+      state.currentStage = stageNum;
+      const meta = STAGE_META[stageNum];
+      state.stageQuestions = shuffleArray(QUESTION_BANK[meta.key]);
+      state.currentIndex = 0;
+      state.stageCorrect = 0;
+      state.stageAnswers = [];
+
+      setThemeStage(stageNum);
+      els.stageBadge.textContent = meta.label;
+      els.stageSubtitleText.textContent = meta.desc;
+      els.liveScore.textContent = "0";
+
+      showScreen(els.quizScreen);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      clearInterval(state.timerInterval);
+      state.answered = false;
+
+      const q = state.stageQuestions[state.currentIndex];
+      const total = state.stageQuestions.length;
+
+      els.progressText.textContent = `Soal ${state.currentIndex + 1} dari ${total}`;
+      els.progressFill.style.width = `${(state.currentIndex / total) * 100}%`;
+      els.questionText.innerHTML = `${state.currentIndex + 1}. ${q.question}`;
+
+      els.optionsContainer.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.type = "button";
+        btn.innerHTML = `
+          <span class="option-letter">${LETTERS[idx]}</span>
+          <span>${optText}</span>
+        `;
+        btn.addEventListener("click", () => handleAnswer(idx));
+        els.optionsContainer.appendChild(btn);
+      });
+
+      els.feedbackBox.className = "feedback-box";
+      els.nextBtnWrap.classList.remove("show");
+
+      if (state.currentIndex === total - 1) {
+        els.btnNextLabel.textContent = state.currentStage < 3 ? `Selesaikan Stage ${state.currentStage}` : "Lihat Hasil Akhir";
+      } else {
+        els.btnNextLabel.textContent = "Soal Berikutnya";
+      }
+
+      if (state.timerEnabled) {
+        startTimer();
+      }
+    }
+
+    function startTimer() {
+      state.timeLeft = TIME_PER_QUESTION;
+      els.timerText.textContent = `${state.timeLeft}s`;
+      els.timerPill.classList.remove("danger");
+
+      state.timerInterval = setInterval(() => {
+        state.timeLeft--;
+        els.timerText.textContent = `${state.timeLeft}s`;
+
+        if (state.timeLeft <= 10) {
+          els.timerPill.classList.add("danger");
+        }
+
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerInterval);
+          handleAnswer(-1, true);
+        }
+      }, 1000);
+    }
+
+    function handleAnswer(selectedIndex, timedOut = false) {
+      if (state.answered) return;
+      state.answered = true;
+      clearInterval(state.timerInterval);
+
+      const q = state.stageQuestions[state.currentIndex];
+      const isCorrect = !timedOut && selectedIndex === q.answerIndex;
+      const optionButtons = els.optionsContainer.querySelectorAll(".option-btn");
+
+      optionButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.answerIndex) {
+          btn.classList.add("correct");
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.classList.add("wrong");
+        }
+      });
+
+      if (isCorrect) {
+        state.stageCorrect++;
+        playSound("correct");
+        els.feedbackBox.className = "feedback-box show correct";
+        els.feedbackTitle.innerHTML = `&#10004; Jawaban Benar!`;
+      } else {
+        playSound("wrong");
+        els.feedbackBox.className = "feedback-box show wrong";
+        els.feedbackTitle.innerHTML = timedOut
+          ? `&#9200; Waktu Habis! Kunci Jawaban: ${LETTERS[q.answerIndex]}`
+          : `&#10008; Kurang Tepat. Kunci Jawaban: ${LETTERS[q.answerIndex]}`;
+      }
+
+      els.feedbackExplanation.innerHTML = `<strong>Pembahasan:</strong> ${q.explanation}`;
+      const currentStageScore = Math.round((state.stageCorrect / state.stageQuestions.length) * 100);
+      els.liveScore.textContent = currentStageScore;
+      els.progressFill.style.width = `${((state.currentIndex + 1) / state.stageQuestions.length) * 100}%`;
+
+      state.stageAnswers.push({
+        question: q,
+        selectedIndex,
+        isCorrect,
+        timedOut
+      });
+
+      els.nextBtnWrap.classList.add("show");
+    }
+
+    function nextStep() {
+      if (state.currentIndex < state.stageQuestions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        // Simpan hasil stage saat ini
+        const total = state.stageQuestions.length;
+        const score = Math.round((state.stageCorrect / total) * 100);
+        state.allStageResults[state.currentStage] = {
+          correct: state.stageCorrect,
+          wrong: total - state.stageCorrect,
+          total,
+          score,
+          answers: [...state.stageAnswers]
+        };
+
+        if (state.currentStage < 3) {
+          showStageClear();
+        } else {
+          showFinalResults();
+        }
+      }
+    }
+
+    function showStageClear() {
+      playSound("stageClear");
+      const res = state.allStageResults[state.currentStage];
+      const nextStageNum = state.currentStage + 1;
+      const nextMeta = STAGE_META[nextStageNum];
+
+      els.clearTitle.textContent = `Stage ${state.currentStage} Selesai!`;
+      els.clearScore.textContent = res.score;
+      els.clearCorrect.textContent = res.correct;
+      els.clearWrong.textContent = res.wrong;
+
+      // Hitung Bintang (1-3)
+      let stars = 1;
+      let msg = "Lumayan! Kamu bisa mengulangi stage ini untuk skor lebih tinggi, atau langsung lanjut.";
+      if (res.score >= 80) {
+        stars = 3;
+        msg = "Sempurna! Penguasaan materimu di stage ini sangat kuat. Siap naik level?";
+      } else if (res.score >= 60) {
+        stars = 2;
+        msg = "Bagus sekali! Sedikit lagi sempurna. Yuk, lanjutkan ke tantangan berikutnya!";
+      }
+
+      els.clearSubtitle.textContent = msg;
+      const starEls = els.starsContainer.querySelectorAll(".star-svg");
+      starEls.forEach((el, idx) => {
+        el.classList.toggle("earned", idx < stars);
+      });
+
+      els.btnNextStageLabel.textContent = `Lanjut ke ${nextMeta.label}`;
+      showScreen(els.stageClearScreen);
+    }
+
+    function showFinalResults() {
+      playSound("finish");
+
+      const r1 = state.allStageResults[1];
+      const r2 = state.allStageResults[2];
+      const r3 = state.allStageResults[3];
+
+      const totalCorrect = r1.correct + r2.correct + r3.correct;
+      const totalQuestions = r1.total + r2.total + r3.total;
+      const totalWrong = totalQuestions - totalCorrect;
+      const finalScore = Math.round((totalCorrect / totalQuestions) * 100);
+
+      els.finalScore.textContent = finalScore;
+      els.statCorrect.textContent = totalCorrect;
+      els.statWrong.textContent = totalWrong;
+      els.statTotal.textContent = totalQuestions;
+
+      els.bdS1Score.textContent = r1.score;
+      els.bdS1Sub.textContent = `${r1.correct}/${r1.total} Benar`;
+      els.bdS2Score.textContent = r2.score;
+      els.bdS2Sub.textContent = `${r2.correct}/${r2.total} Benar`;
+      els.bdS3Score.textContent = r3.score;
+      els.bdS3Sub.textContent = `${r3.correct}/${r3.total} Benar`;
+
+      els.resultGreeting.textContent = `Hebat, ${state.studentName}! Semua Stage Selesai!`;
+
+      let predicate = "";
+      let message = "";
+      let predBg = "";
+      let predColor = "";
+
+      if (finalScore >= 90) {
+        predicate = "Predikat: Master SPU (Sangat Baik)";
+        message = "Luar biasa! Kamu berhasil menaklukkan soal LOTS, MOTS, hingga HOTS dengan sangat gemilang.";
+        predBg = "#dcfce7"; predColor = "#15803d";
+      } else if (finalScore >= 75) {
+        predicate = "Predikat: Ahli Kimia Muda (Baik)";
+        message = "Bagus sekali! Pemahamanmu tentang Sistem Periodik Unsur sudah solid. Tinjau kembali soal yang keliru agar makin sempurna.";
+        predBg = "#e0f2fe"; predColor = "#0369a1";
+      } else if (finalScore >= 60) {
+        predicate = "Predikat: Pejuang Kimia (Cukup)";
+        message = "Cukup baik! Perkuat kembali pemahaman di Stage 2 dan Stage 3 dengan membaca pembahasan di bawah.";
+        predBg = "#fef3c7"; predColor = "#b45309";
+      } else {
+        predicate = "Predikat: Perlu Latihan Lagi";
+        message = "Jangan menyerah! Baca pembahasan tiap stage di bawah, lalu main lagi dari Stage 1 untuk mencetak skor lebih tinggi.";
+        predBg = "#fee2e2"; predColor = "#b91c1c";
+      }
+
+      els.resultPredicate.textContent = predicate;
+      els.resultPredicate.style.backgroundColor = predBg;
+      els.resultPredicate.style.color = predColor;
+      els.resultMessage.textContent = message;
+
+      renderReview();
+      showScreen(els.resultScreen);
+    }
+
+    function renderReview() {
+      els.reviewList.innerHTML = "";
+      [1, 2, 3].forEach(stageNum => {
+        const meta = STAGE_META[stageNum];
+        const res = state.allStageResults[stageNum];
+
+        const heading = document.createElement("div");
+        heading.className = "review-stage-heading";
+        heading.textContent = `${meta.label} (${meta.level}) — Skor: ${res.score}`;
+        els.reviewList.appendChild(heading);
+
+        res.answers.forEach((item, idx) => {
+          const q = item.question;
+          const userAnsText = item.timedOut
+            ? "<em>Tidak dijawab (Waktu habis)</em>"
+            : `${LETTERS[item.selectedIndex]}. ${q.options[item.selectedIndex]}`;
+          const correctAnsText = `${LETTERS[q.answerIndex]}. ${q.options[q.answerIndex]}`;
+
+          const div = document.createElement("div");
+          div.className = `review-item ${item.isCorrect ? "is-correct" : "is-wrong"}`;
+          div.innerHTML = `
+            <div class="review-q">${idx + 1}. ${q.question}</div>
+            <div class="review-ans"><strong>Jawabanmu:</strong> ${userAnsText} ${item.isCorrect ? "&#10004;" : "&#10008;"}</div>
+            ${!item.isCorrect ? `<div class="review-ans"><strong>Kunci Jawaban:</strong> ${correctAnsText}</div>` : ""}
+            <div class="review-exp"><strong>Pembahasan:</strong> ${q.explanation}</div>
+          `;
+          els.reviewList.appendChild(div);
+        });
+      });
+    }
+
+    function restartGame() {
+      clearInterval(state.timerInterval);
+      setThemeStage(1);
+      showScreen(els.landingScreen);
+    }
+
+    /* =========================================================================
+       EVENT LISTENERS
+       ========================================================================= */
+    els.btnStart.addEventListener("click", startGame);
+    els.studentNameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") startGame();
+    });
+    els.btnNext.addEventListener("click", nextStep);
+    els.btnRetryStage.addEventListener("click", () => startStage(state.currentStage));
+    els.btnNextStage.addEventListener("click", () => startStage(state.currentStage + 1));
+    els.btnRestart.addEventListener("click", restartGame);
+    els.btnToggleReview.addEventListener("click", () => {
+      els.reviewSection.classList.toggle("show");
+      const isShown = els.reviewSection.classList.contains("show");
+      els.btnToggleReview.querySelector("span").textContent = isShown ? "Sembunyikan Tinjauan" : "Tinjau Jawaban";
+    });
+  </script>
+</body>
+</html>
